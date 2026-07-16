@@ -3,6 +3,12 @@
 A satirical unemployment-survival typing game built with Godot 4.6 (1024x768, 4:3, pixel art).
 You are jobless, tired, and one vibe-coding session away from either a shipped game or a breakdown.
 
+The presentation is a warm lo-fi study room (Kenney CC0 pixel art, lamp glow, vignette):
+a skippable intro where Wayne — your wall-dwelling motivational infrastructure — explains the
+slot economy, fade transitions with day title cards, occasional family visits (+morale, cat
+included), and a non-interactive finale where the door opens, sunlight floods the room, and
+the cat and wife walk in.
+
 ## Run it
 
 ```
@@ -28,10 +34,11 @@ or open the folder in the Godot editor and press F5.
 
 ## Audio
 
-Three procedural patterns (GDScript `AudioStreamGenerator` synth, Strudel-inspired):
-- **The Unemployed Void** — irregular layered drones, mostly dropout (low morale)
-- **Script Kiddie** — rigid 120 BPM metronome (normal days)
-- **Prompt God Flow State** — cascading pentatonic 16ths (flow / victory)
+Three calm lo-fi procedural patterns (GDScript `AudioStreamGenerator` synth, Strudel-inspired)
+with ~2.5s crossfades between states:
+- **The Unemployed Void** — slow warm maj7 chord pads, sparse degrade dropouts, faint crackle (low morale)
+- **Script Kiddie** — soft 80 BPM brushed pulse with detuned rhodes-ish stabs (normal days)
+- **Prompt God Flow State** — gentle rippling pentatonic arpeggio over a sub anchor (flow / victory)
 
 ## Tests
 
@@ -45,3 +52,5 @@ godot --path . res://tests/ScreenshotTest.tscn           # renders screenshots t
 ## Credits
 
 - Font: [m5x7 by Daniel Linssen](https://managore.itch.io/m5x7) (free, attribution appreciated)
+- Pixel art: [Kenney](https://kenney.nl) CC0 packs — Roguelike Indoors, Roguelike Characters,
+  Roguelike/RPG pack (see `assets/art/CREDITS.md`). The cat is procedural.

@@ -14,6 +14,7 @@ func check(cond: bool, label: String) -> void:
 
 func _ready() -> void:
 	GameState.new_run()
+	GameState.loaded_from_save = true  # bypass the intro cutscene in tests
 	var main: Node = load("res://scenes/MainGame.tscn").instantiate()
 	add_child(main)
 	await get_tree().process_frame

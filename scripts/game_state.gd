@@ -24,6 +24,7 @@ var stats := PlayerStats.new()
 var rng := RandomNumberGenerator.new()
 var is_game_over := false
 var launch_available := false
+var loaded_from_save := false  # true when this boot resumed an existing run
 
 
 func _ready() -> void:
@@ -209,6 +210,7 @@ func load_game() -> void:
 	if parsed is Dictionary:
 		stats.from_dict(parsed)
 		launch_available = stats.xp >= LAUNCH_XP and not stats.game_launched
+		loaded_from_save = true
 
 
 func delete_save() -> void:

@@ -7,10 +7,10 @@ extends Control
 
 signal session_finished(result: Dictionary)
 
-const HIGHLIGHT := "#ff455e"
-const DIM_DONE := "#5a8f5a"
-const NORMAL := "#8a8fc4"
-const CURSOR_BG := "#3a3f58"
+const HIGHLIGHT := "#e86a6a"
+const DIM_DONE := "#8fae7a"
+const NORMAL := "#a794a8"
+const CURSOR_BG := "#5a4f68"
 const SYNTAX_CHARS := "{}();=<>+-*/#\"'&|!.,:"
 
 const LEVEL_BANKS := [
@@ -80,7 +80,7 @@ func _ready() -> void:
 func _build_session_ui() -> void:
 	hud_label = Label.new()
 	hud_label.position = Vector2(8, 4)
-	hud_label.add_theme_color_override("font_color", Color("#f4f4f4"))
+	hud_label.add_theme_color_override("font_color", Color("#e8e0d0"))
 	add_child(hud_label)
 
 	auto_button = Button.new()
@@ -267,7 +267,7 @@ func _show_end_screen(net_wpm: float, accuracy: float, xp_gain: float, success: 
 	var wpm_text := "n/a (AI did it)" if used_auto else "%.1f" % net_wpm
 	end_label.text = (
 		"[center][b]-- COMMIT REPORT --[/b][/center]\n\n" +
-		"Verdict: [color=%s]%s[/color]\n" % [("#8a8fc4" if success else HIGHLIGHT), verdict] +
+		"Verdict: [color=%s]%s[/color]\n" % [("#e8b878" if success else HIGHLIGHT), verdict] +
 		"Net WPM: %s\n" % wpm_text +
 		"Accuracy: %.0f%%\n" % (accuracy * 100.0) +
 		"Bugs shipped: %d\n" % bugs +
@@ -304,7 +304,7 @@ func _refresh_display() -> void:
 		if i < cursor:
 			out += "[color=%s]%s[/color]" % [DIM_DONE, c]
 		elif i == cursor:
-			out += "[bgcolor=%s][color=#f4f4f4]%s[/color][/bgcolor]" % [CURSOR_BG, c]
+			out += "[bgcolor=%s][color=#e8e0d0]%s[/color][/bgcolor]" % [CURSOR_BG, c]
 		elif highlight_mask[i]:
 			if vibrate_amp > 0.2:
 				out += "[vibrate amp=%.2f][color=%s]%s[/color][/vibrate]" % [vibrate_amp, HIGHLIGHT, c]

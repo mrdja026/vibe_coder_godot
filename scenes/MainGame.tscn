@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/main_game.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/typing_sim_engine.gd" id="2_typing"]
 [ext_resource type="Shader" path="res://shaders/gray_state.gdshader" id="3_gray"]
+[ext_resource type="Script" path="res://scripts/room_builder.gd" id="4_room"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gray"]
 shader = ExtResource("3_gray")
@@ -11,44 +12,36 @@ shader_parameter/intensity = 1.0
 [node name="MainGame" type="Node2D"]
 script = ExtResource("1_main")
 
+[node name="WorldTint" type="CanvasModulate" parent="."]
+color = Color(1, 0.92, 0.85, 1)
+
 [node name="EnvironmentalLayer" type="Node2D" parent="."]
 
-[node name="RoomBackground" type="ColorRect" parent="EnvironmentalLayer"]
-offset_right = 1024.0
-offset_bottom = 768.0
-mouse_filter = 2
-color = Color(0.070588, 0.070588, 0.086275, 1)
+[node name="RoomBackground" type="Node2D" parent="EnvironmentalLayer"]
+script = ExtResource("4_room")
 
-[node name="ExitDoor" type="ColorRect" parent="EnvironmentalLayer"]
-offset_left = 64.0
-offset_top = 104.0
-offset_right = 144.0
-offset_bottom = 296.0
-color = Color(0.164706, 0.176471, 0.270588, 1)
+[node name="ExitDoor" type="TextureRect" parent="EnvironmentalLayer"]
+offset_left = 128.0
+offset_top = 128.0
+offset_right = 192.0
+offset_bottom = 192.0
+expand_mode = 1
+stretch_mode = 5
 
 [node name="CharacterLayer" type="Node2D" parent="."]
 
-[node name="WayneHelper" type="ColorRect" parent="CharacterLayer"]
-offset_left = 60.0
-offset_top = 480.0
-offset_right = 108.0
-offset_bottom = 544.0
-mouse_filter = 2
-color = Color(0.247059, 0.498039, 0.690196, 1)
+[node name="WayneHelper" type="Node2D" parent="CharacterLayer"]
+position = Vector2(64, 128)
 
-[node name="FamilyNPC" type="ColorRect" parent="CharacterLayer"]
-offset_left = 140.0
-offset_top = 488.0
-offset_right = 180.0
-offset_bottom = 544.0
-mouse_filter = 2
-color = Color(0.478431, 0.372549, 0.627451, 1)
+[node name="FamilyNPC" type="Node2D" parent="CharacterLayer"]
+visible = false
+position = Vector2(132, 200)
 
 [node name="SpeechLabel" type="Label" parent="CharacterLayer"]
-offset_left = 16.0
-offset_top = 560.0
+offset_left = 8.0
+offset_top = 204.0
 offset_right = 216.0
-offset_bottom = 700.0
+offset_bottom = 300.0
 mouse_filter = 2
 autowrap_mode = 3
 

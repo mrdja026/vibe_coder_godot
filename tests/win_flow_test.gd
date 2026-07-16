@@ -23,6 +23,7 @@ func _press_first_button(node: Node) -> bool:
 
 func _ready() -> void:
 	GameState.new_run()
+	GameState.loaded_from_save = true  # bypass the intro cutscene in tests
 	var main: Node = load("res://scenes/MainGame.tscn").instantiate()
 	add_child(main)
 	await get_tree().process_frame
@@ -43,6 +44,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	check(main.win_ready, "exit door activated after recruiter message")
 
+	var closed_tex: Texture2D = main.exit_door.texture
 	var click := InputEventMouseButton.new()
 	click.pressed = true
 	click.button_index = MOUSE_BUTTON_LEFT
@@ -50,8 +52,8 @@ func _ready() -> void:
 	await get_tree().process_frame
 	check(GameState.stats.won, "won flag set after walking out")
 	check(not FileAccess.file_exists(GameState.SAVE_PATH), "save cleared after win")
-	var room_bg: ColorRect = main.get_node("EnvironmentalLayer/RoomBackground")
-	check(room_bg.color != Color("#121216"), "palette swapped to vibrant on win")
+	check(main.exit_door.texture != closed_tex, "door swapped to open on win")
+	check(main.finale_nodes.size() > 0, "finale light effects spawned")
 
 	GameState.new_run()
 

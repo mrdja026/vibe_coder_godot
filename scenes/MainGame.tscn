@@ -1,0 +1,196 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_game.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/typing_sim_engine.gd" id="2_typing"]
+[ext_resource type="Shader" path="res://shaders/gray_state.gdshader" id="3_gray"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gray"]
+shader = ExtResource("3_gray")
+shader_parameter/intensity = 1.0
+
+[node name="MainGame" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="EnvironmentalLayer" type="Node2D" parent="."]
+
+[node name="RoomBackground" type="ColorRect" parent="EnvironmentalLayer"]
+offset_right = 1024.0
+offset_bottom = 768.0
+mouse_filter = 2
+color = Color(0.070588, 0.070588, 0.086275, 1)
+
+[node name="ExitDoor" type="ColorRect" parent="EnvironmentalLayer"]
+offset_left = 64.0
+offset_top = 104.0
+offset_right = 144.0
+offset_bottom = 296.0
+color = Color(0.164706, 0.176471, 0.270588, 1)
+
+[node name="CharacterLayer" type="Node2D" parent="."]
+
+[node name="WayneHelper" type="ColorRect" parent="CharacterLayer"]
+offset_left = 60.0
+offset_top = 480.0
+offset_right = 108.0
+offset_bottom = 544.0
+mouse_filter = 2
+color = Color(0.247059, 0.498039, 0.690196, 1)
+
+[node name="FamilyNPC" type="ColorRect" parent="CharacterLayer"]
+offset_left = 140.0
+offset_top = 488.0
+offset_right = 180.0
+offset_bottom = 544.0
+mouse_filter = 2
+color = Color(0.478431, 0.372549, 0.627451, 1)
+
+[node name="SpeechLabel" type="Label" parent="CharacterLayer"]
+offset_left = 16.0
+offset_top = 560.0
+offset_right = 216.0
+offset_bottom = 700.0
+mouse_filter = 2
+autowrap_mode = 3
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="MainHUD" type="Control" parent="UILayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="TopStatusBar" type="HBoxContainer" parent="UILayer/MainHUD"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 40.0
+theme_override_constants/separation = 8
+
+[node name="MoraleBar" type="ProgressBar" parent="UILayer/MainHUD/TopStatusBar"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+value = 60.0
+
+[node name="StressBar" type="ProgressBar" parent="UILayer/MainHUD/TopStatusBar"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+value = 30.0
+
+[node name="FatigueBar" type="ProgressBar" parent="UILayer/MainHUD/TopStatusBar"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+value = 20.0
+
+[node name="DayLabel" type="Label" parent="UILayer/MainHUD/TopStatusBar"]
+layout_mode = 2
+text = "DAY 1"
+
+[node name="CenterWorkspace" type="MarginContainer" parent="UILayer/MainHUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 224.0
+offset_top = 48.0
+offset_right = -32.0
+offset_bottom = -64.0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="WorkspacePanel" type="PanelContainer" parent="UILayer/MainHUD/CenterWorkspace"]
+layout_mode = 2
+
+[node name="SlotEconomyView" type="GridContainer" parent="UILayer/MainHUD/CenterWorkspace/WorkspacePanel"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+columns = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="TypingSimEngine" type="Control" parent="UILayer/MainHUD/CenterWorkspace/WorkspacePanel"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_typing")
+
+[node name="PromptDisplay" type="RichTextLabel" parent="UILayer/MainHUD/CenterWorkspace/WorkspacePanel/TypingSimEngine"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 40.0
+offset_right = -16.0
+offset_bottom = -16.0
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+bbcode_enabled = true
+
+[node name="InputCatch" type="LineEdit" parent="UILayer/MainHUD/CenterWorkspace/WorkspacePanel/TypingSimEngine"]
+visible = false
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="BottomActionBar" type="HBoxContainer" parent="UILayer/MainHUD"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -56.0
+offset_right = -8.0
+offset_bottom = -8.0
+theme_override_constants/separation = 8
+
+[node name="ActionTherapyBtn" type="Button" parent="UILayer/MainHUD/BottomActionBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "COUNSELING (4)"
+
+[node name="ActionJobSearchBtn" type="Button" parent="UILayer/MainHUD/BottomActionBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "JOB HUNT (4)"
+
+[node name="ActionBrainRotBtn" type="Button" parent="UILayer/MainHUD/BottomActionBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "BRAIN ROT (1)"
+
+[node name="ActionVibeCodeBtn" type="Button" parent="UILayer/MainHUD/BottomActionBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "VIBE CODE (1-3)"
+
+[node name="ActionLaunchBtn" type="Button" parent="UILayer/MainHUD/BottomActionBar"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "LAUNCH GAME"
+
+[node name="FXLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="GrayStateOverlay" type="ColorRect" parent="FXLayer"]
+visible = false
+material = SubResource("ShaderMaterial_gray")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

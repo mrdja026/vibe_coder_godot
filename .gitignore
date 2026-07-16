@@ -1,0 +1,32 @@
+# Godot
+.godot/
+*.godot
+*.tscn.old
+*.scn.old
+*.import
+*.translation
+*.backup
+
+# Editor & user settings
+*.tmp
+*.log
+*.bload
+*.os
+*.dblite
+
+# Export
+*.exe
+*.exe.mdb
+*.pdb
+*.app
+*.dmg
+*.zip
+*.apk
+*.aab
+*.pck
+*.unitypackage
+
+# Misc OS
+.DS_Store
+Thumbs.db
+desktop.ini
